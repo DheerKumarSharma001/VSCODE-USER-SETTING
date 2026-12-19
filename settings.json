@@ -22,7 +22,14 @@
         "source.fixAll.eslint": "explicit",
         "source.organizeImports": "explicit"
     },
-    "terminal.integrated.fontSize": 24,
+
+    // --- Terminal (cleaner output, no more wrapping) ---
+    "terminal.integrated.fontSize": 15,
+    "terminal.integrated.lineHeight": 1.2,
+    "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font', 'Cascadia Code', monospace",
+    "terminal.integrated.cursorStyle": "line",
+    "terminal.integrated.cursorBlinking": true,
+    "terminal.integrated.scrollback": 5000,
 
     // --- Chat ---
     "inlineChat.affordance": "editor",
@@ -259,11 +266,15 @@
     "levelUp.sounds.enabled": true,
     "levelUp.display.iconStyle": "native",
     "timeframe.idleDetection.enabled": true,
+
+    // --- Code Runner (clean C++ output) ---
     "code-runner.runInTerminal": true,
     "code-runner.saveFileBeforeRun": true,
-
+    "code-runner.clearPreviousOutput": true,
+    "code-runner.preserveFocus": false,
     "code-runner.executorMap": {
-    "cpp": "cd $dir && g++ -std=c++17 -Wall $fileName -o $fileNameWithoutExt && time $dir$fileNameWithoutExt"
+        "cpp": "clear && cd $dir && g++ -std=c++17 -Wall $fileName -o $fileNameWithoutExt && ./$fileNameWithoutExt"
     },
-    "explorer.confirmDragAndDrop": false
+    "explorer.confirmDragAndDrop": false,
+    "security.workspace.trust.untrustedFiles": "open"
 }
